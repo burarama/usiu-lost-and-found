@@ -1,0 +1,103 @@
+<div class="breadcrumb">
+  <a href="/items">&larr; Back to All Items</a>
+</div>
+
+{{#if created}}
+  <div class="alert alert-success">Your report has been logged successfully! Reference ID: <strong>{{item.id}}</strong></div>
+{{/if}}
+{{#if claimed}}
+  <div class="alert alert-success">Your verification claim has been recorded! Contact details are now unlocked below to coordinate a safe handover.</div>
+{{/if}}
+{{#if returned}}
+  <div class="alert alert-success">This item has been officially marked as <strong>Returned</strong>. Thank you for helping the USIU-Africa community!</div>
+{{/if}}
+
+<div class="detail-layout">
+  <section class="detail-card">
+    <div class="item-card-top">
+      <span class="badge badge-{{item.type}}">{{uppercase item.type}}</span>
+      <span class="status-pill status-{{item.status}}">{{item.status}}</span>
+      <span class="item-id">Ref: {{item.id}}</span>
+    </div>
+
+    <h1>{{item.title}}</h1>
+
+    <div class="detail-grid">
+      <div><strong>Category:</strong> {{item.category}}</div>
+      <div><strong>Campus Location:</strong> {{item.location}}</div>
+      <div><strong>Date Occurred:</strong> {{item.dateOccurred}}</div>
+      <div><strong>Date Logged:</strong> {{item.dateReported}}</div>
+      <div><strong>Reported By:</strong> {{item.reporter.name}} (USIU ID: {{item.reporter.usiuId}})</div>
+    </div>
+
+    <div class="detail-description">
+      <h3>Description</h3>
+      <p>{{item.description}}</p>
+    </div>
+
+    {{#if (eq item.status 'open')}}
+      <div class="privacy-notice">
+        <strong>Safe Return Policy:</strong> Specific identifying marks are hidden until a claim is submitted. If this item belongs to you (or you found it), complete the verification form on this page.
+      </div>
+    {{/if}}
+
+    {{#if (neq item.status 'open')}}
+      <div class="verification-review-box">
+        <h3>Ownership Verification &amp; Handover Details</h3>
+        <p><strong>Original Hidden Security Detail:</strong> {{item.secretDetail}}</p>
+        {{#if item.claimant}}
+          <hr>
+          <p><strong>Claimant Name:</strong> {{item.claimant.name}} (USIU ID: {{item.claimant.usiuId}})</p>
+          <p><strong>Claimant Proof Submitted:</strong> "{{item.claimant.verificationNote}}"</p>
+          <p><strong>Reporter Contact:</strong> {{item.reporter.email}} | {{item.reporter.phone}}</p>
+          <p><strong>Claimant Contact:</strong> {{item.claimant.email}} | {{item.claimant.phone}}</p>
+        {{/if}}
+
+        {{#if (eq item.status 'pending_claim')}}
+          <form action="/items/{{item.id}}/return" method="POST" class="return-confirm-form">
+            <p class="confirm-hint">Once the verification details match and the item is handed over (e.g., at the Student Center or Main Gate Security Desk), mark this record as completed:</p>
+            <button type="submit" class="btn btn-success">Confirm Item Safely Returned</button>
+          </form>
+        {{/if}}
+      </div>
+    {{/if}}
+  </section>
+
+  {{#if (eq item.status 'open')}}
+    <aside class="claim-card">
+      <h2>
+        {{#if (eq item.type 'found')}}Claim This Item{{else}}I Found This Item{{/if}}
+      </h2>
+      <p>Verify your USIU-Africa identity and provide a specific identifying detail to unlock handover contact info.</p>
+
+      <form action="/items/{{item.id}}/claim" method="POST" class="claim-form">
+        <div class="form-group">
+          <label for="claimantName">Your Full Name *</label>
+          <input type="text" id="claimantName" name="claimantName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="claimantUsiuId">USIU Student / Staff ID *</label>
+          <input type="text" id="claimantUsiuId" name="claimantUsiuId" required>
+        </div>
+
+        <div class="form-group">
+          <label for="claimantEmail">USIU Email (@usiu.ac.ke) *</label>
+          <input type="email" id="claimantEmail" name="claimantEmail" required>
+        </div>
+
+        <div class="form-group">
+          <label for="claimantPhone">Phone Number *</label>
+          <input type="tel" id="claimantPhone" name="claimantPhone" required>
+        </div>
+
+        <div class="form-group">
+          <label for="verificationNote">Proof of Ownership / Identifying Detail *</label>
+          <textarea id="verificationNote" name="verificationNote" rows="3" required placeholder="Describe a unique mark, sticker, serial number, or contents to prove ownership."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Submit Verification &amp; Claim</button>
+      </form>
+    </aside>
+  {{/if}}
+</div>

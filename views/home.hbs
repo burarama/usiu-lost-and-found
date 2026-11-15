@@ -1,0 +1,79 @@
+{{#if errorMessage}}
+  <div class="alert alert-danger">{{errorMessage}}</div>
+{{/if}}
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Reuniting the USIU-Africa Community With Lost Belongings</h1>
+    <p>Report misplaced items around campus, search found records in real time, and safely verify ownership before reclaiming.</p>
+    <div class="hero-actions">
+      <a href="/report?type=lost" class="btn btn-primary">Report a Lost Item</a>
+      <a href="/report?type=found" class="btn btn-secondary">Report a Found Item</a>
+      <a href="/items" class="btn btn-outline">Browse All Records</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats-grid">
+  <div class="stat-card">
+    <span class="stat-number">{{stats.total}}</span>
+    <span class="stat-label">Total Logged Records</span>
+  </div>
+  <div class="stat-card stat-lost">
+    <span class="stat-number">{{stats.lostOpen}}</span>
+    <span class="stat-label">Active Lost Reports</span>
+  </div>
+  <div class="stat-card stat-found">
+    <span class="stat-number">{{stats.foundOpen}}</span>
+    <span class="stat-label">Found &amp; Awaiting Owner</span>
+  </div>
+  <div class="stat-card stat-returned">
+    <span class="stat-number">{{stats.returned}}</span>
+    <span class="stat-label">Safely Reunited</span>
+  </div>
+</section>
+
+<section class="quick-search-box">
+  <h2>Quick Campus Search</h2>
+  <form action="/items" method="GET" class="quick-search-form">
+    <input type="text" name="search" placeholder="Search by item name, ID, or keyword (e.g., laptop charger, calculator, ID)...">
+    <select name="location">
+      <option value="">All Campus Locations</option>
+      {{#each locations}}
+        <option value="{{this}}">{{this}}</option>
+      {{/each}}
+    </select>
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+</section>
+
+<section class="recent-section">
+  <div class="section-header">
+    <h2>Recent Campus Reports</h2>
+    <a href="/items" class="link-arrow">View all items &rarr;</a>
+  </div>
+
+  {{#if recentItems.length}}
+    <div class="items-grid">
+      {{#each recentItems}}
+        <article class="item-card">
+          <div class="item-card-top">
+            <span class="badge badge-{{type}}">{{uppercase type}}</span>
+            <span class="status-pill status-{{status}}">{{status}}</span>
+          </div>
+          <h3><a href="/items/{{id}}">{{title}}</a></h3>
+          <p class="item-meta"><strong>Location:</strong> {{location}}</p>
+          <p class="item-meta"><strong>Category:</strong> {{category}}</p>
+          <p class="item-meta"><strong>Date:</strong> {{dateOccurred}}</p>
+          <p class="item-desc">{{description}}</p>
+          <div class="item-card-footer">
+            <span class="item-id">{{id}}</span>
+            <a href="/items/{{id}}" class="btn btn-sm">View &amp; Verify</a>
+          </div>
+        </article>
+      {{/each}}
+    </div>
+  {{else}}
+    <p class="empty-state">No items have been reported yet. Be the first to log a report!</p>
+  {{/if}}
+</section>

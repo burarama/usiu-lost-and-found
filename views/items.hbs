@@ -1,0 +1,88 @@
+<section class="page-header">
+  <h1>Browse Lost &amp; Found Records</h1>
+  <p>Filter items reported across USIU-Africa classrooms, labs, library, and common areas.</p>
+</section>
+
+<section class="filter-panel">
+  <form action="/items" method="GET" class="filter-form">
+    <div class="filter-group">
+      <label for="search">Keyword</label>
+      <input type="text" id="search" name="search" value="{{filters.search}}" placeholder="Title, description, ID...">
+    </div>
+
+    <div class="filter-group">
+      <label for="type">Report Type</label>
+      <select id="type" name="type">
+        <option value="">All Types</option>
+        <option value="lost" {{#if (eq filters.type 'lost')}}selected{{/if}}>Lost Items</option>
+        <option value="found" {{#if (eq filters.type 'found')}}selected{{/if}}>Found Items</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <option value="">All Categories</option>
+        {{#each categories}}
+          <option value="{{this}}" {{#if (eq ../filters.category this)}}selected{{/if}}>{{this}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="location">Campus Location</label>
+      <select id="location" name="location">
+        <option value="">All Locations</option>
+        {{#each locations}}
+          <option value="{{this}}" {{#if (eq ../filters.location this)}}selected{{/if}}>{{this}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="">All Statuses</option>
+        <option value="open" {{#if (eq filters.status 'open')}}selected{{/if}}>Open</option>
+        <option value="pending_claim" {{#if (eq filters.status 'pending_claim')}}selected{{/if}}>Pending Claim</option>
+        <option value="returned" {{#if (eq filters.status 'returned')}}selected{{/if}}>Returned</option>
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn btn-primary">Apply Filters</button>
+      <a href="/items" class="btn btn-outline">Reset</a>
+    </div>
+  </form>
+</section>
+
+<section class="results-section">
+  <p class="results-count">Showing <strong>{{items.length}}</strong> matching record(s)</p>
+
+  {{#if items.length}}
+    <div class="items-grid">
+      {{#each items}}
+        <article class="item-card">
+          <div class="item-card-top">
+            <span class="badge badge-{{type}}">{{uppercase type}}</span>
+            <span class="status-pill status-{{status}}">{{status}}</span>
+          </div>
+          <h3><a href="/items/{{id}}">{{title}}</a></h3>
+          <p class="item-meta"><strong>Location:</strong> {{location}}</p>
+          <p class="item-meta"><strong>Category:</strong> {{category}}</p>
+          <p class="item-meta"><strong>Date:</strong> {{dateOccurred}}</p>
+          <p class="item-desc">{{description}}</p>
+          <div class="item-card-footer">
+            <span class="item-id">{{id}}</span>
+            <a href="/items/{{id}}" class="btn btn-sm">Details &amp; Claim</a>
+          </div>
+        </article>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="empty-state">
+      <p>No items matched your filter criteria.</p>
+      <a href="/report" class="btn btn-primary">Report an Item</a>
+    </div>
+  {{/if}}
+</section>

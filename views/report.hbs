@@ -1,0 +1,98 @@
+<section class="page-header">
+  <h1>Report a Lost or Found Item</h1>
+  <p>Provide accurate details so the USIU-Africa community can safely identify and return the item.</p>
+</section>
+
+{{#if error}}
+  <div class="alert alert-danger">{{error}}</div>
+{{/if}}
+
+<form action="/report" method="POST" class="form-card">
+  <div class="form-section">
+    <h2>1. Item Details</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="type">Report Type *</label>
+        <select id="type" name="type" required>
+          <option value="lost" {{#if (eq defaultType 'lost')}}selected{{/if}}>I Lost This Item</option>
+          <option value="found" {{#if (eq defaultType 'found')}}selected{{/if}}>I Found This Item</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category *</label>
+        <select id="category" name="category" required>
+          {{#each categories}}
+            <option value="{{this}}">{{this}}</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="title">Item Name / Title *</label>
+      <input type="text" id="title" name="title" required placeholder="e.g., Black HP Laptop Charger, USIU Student ID Card">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="location">Campus Location *</label>
+        <select id="location" name="location" required>
+          {{#each locations}}
+            <option value="{{this}}">{{this}}</option>
+          {{/each}}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="dateOccurred">Date Lost / Found *</label>
+        <input type="date" id="dateOccurred" name="dateOccurred" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Public Description *</label>
+      <textarea id="description" name="description" rows="3" required placeholder="Describe color, brand, size, or where exactly it was left/found."></textarea>
+    </div>
+
+    <div class="form-group highlight-box">
+      <label for="secretDetail">Hidden Verification Detail (Private Security Check) *</label>
+      <input type="text" id="secretDetail" name="secretDetail" required placeholder="e.g., Sticker on bottom, lock-screen photo, serial digits, items inside bag">
+      <small>This detail is hidden from public browse pages so only the true owner or finder can verify ownership.</small>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h2>2. Your USIU-Africa Contact Information</h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="reporterName">Full Name *</label>
+        <input type="text" id="reporterName" name="reporterName" required placeholder="e.g., Jane Wanjiku">
+      </div>
+
+      <div class="form-group">
+        <label for="usiuId">USIU Student / Staff ID *</label>
+        <input type="text" id="usiuId" name="usiuId" required placeholder="e.g., 665123">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email">USIU-Africa Email *</label>
+        <input type="email" id="email" name="email" required placeholder="username@usiu.ac.ke">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" name="phone" required placeholder="e.g., 0712345678">
+      </div>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Submit Report</button>
+    <a href="/items" class="btn btn-outline">Cancel</a>
+  </div>
+</form>

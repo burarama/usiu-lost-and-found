@@ -1,0 +1,14 @@
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="brand">
+      <span class="brand-badge">USIU-Africa</span>
+      <span class="brand-title">Lost &amp; Found</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="/" class="nav-link {{#if (eq activePage 'home')}}active{{/if}}">Home</a>
+      <a href="/items" class="nav-link {{#if (eq activePage 'items')}}active{{/if}}">Browse Items</a>
+      <a href="/report?type=lost" class="nav-link {{#if (eq activePage 'report')}}active{{/if}}">Report Item</a>
+    </nav>
+  </div>
+</header>
