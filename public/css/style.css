@@ -1,11 +1,11 @@
 /* =========================================
    USIU-Africa Lost & Found Theme
-   Primary Navy: #002855 | Accent Gold: #F2A900
+   Primary Navy: #2A3B8F | Accent Gold: #FBC500
    ========================================= */
 :root {
-  --navy: #002855;
+  --navy: #2A3B8F;
   --navy-dark: #001b3a;
-  --gold: #f2a900;
+  --gold: #FBC500;
   --gold-hover: #d99600;
   --bg: #f4f6f9;
   --surface: #ffffff;
